@@ -10,9 +10,9 @@
 export type PlayerColor = "red" | "blue" | "green" | "yellow";
 
 export const MAIN_TRACK_LENGTH = 52;
-export const FINAL_PATH_LENGTH = 6;
+export const FINAL_PATH_LENGTH = 5;
 export const HOME_POSITION = -1;
-export const FINISH_POSITION = MAIN_TRACK_LENGTH + FINAL_PATH_LENGTH; // 58
+export const FINISH_POSITION = MAIN_TRACK_LENGTH + FINAL_PATH_LENGTH; // 57
 
 export const PLAYER_START_POSITIONS: Record<PlayerColor, number> = {
   red: 0,
@@ -88,6 +88,16 @@ export const YARD_BOUNDS: Record<PlayerColor, { row: number; col: number }> = {
 /** Center apex of the board, in fractional cell coordinates. */
 const CENTER_CELL: [number, number] = [7, 7];
 
+export const FINISH_CELLS: Record<
+  PlayerColor,
+  [number, number]
+> = {
+  red: [7, 6],
+  blue: [6, 7],
+  green: [7, 8],
+  yellow: [8, 7],
+};
+
 /**
  * Where each color's pieces come to rest once FINISHED — inside their own
  * pinwheel triangle wedge, just past the last home-column cell, instead of
@@ -127,8 +137,13 @@ export function resolvePieceCell(
   }
 
   if (position === FINISH_POSITION) {
-    const [row, col] = FINISH_SLOT_CELLS[color];
-    return { row, col, zone: "finished" };
+    const [row, col] = FINISH_CELLS[color];
+
+    return {
+      row,
+      col,
+      zone: "finished",
+    };
   }
 
   if (position >= MAIN_TRACK_LENGTH) {
