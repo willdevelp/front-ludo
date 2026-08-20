@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #1b1712;
+  color: #f4eecd;
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes ludo-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  35% {
+    transform: translateY(-9px) scale(1.06, 0.94);
+  }
+  65% {
+    transform: translateY(-9px) scale(0.95, 1.05);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes ludo-pop {
+  0% {
+    transform: scale(0.15);
+    opacity: 0.2;
+  }
+  55% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ludo-hop-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ludo-hop 190ms ease-out;
+}
+
+.ludo-pop-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ludo-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
