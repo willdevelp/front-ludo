@@ -1,7 +1,7 @@
 import { Client } from "@colyseus/sdk";
 
 const ENDPOINT =
-  process.env.COLYSEUS_URL
+  process.env.NEXT_PUBLIC_COLYSEUS_URL
 
 let client: InstanceType<typeof Client> | null = null;
 
