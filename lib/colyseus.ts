@@ -1,10 +1,7 @@
 import { Client } from "@colyseus/sdk";
 
 const ENDPOINT =
-  process.env.COLYSEUS_URL ??
-  (typeof window !== "undefined"
-    ? `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.hostname}:2567`
-    : "ws://localhost:2567");
+  process.env.COLYSEUS_URL
 
 let client: InstanceType<typeof Client> | null = null;
 
